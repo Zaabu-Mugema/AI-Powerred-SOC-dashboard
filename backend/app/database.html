@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOC Lab · PostgreSQL casebook</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.5 "Segoe UI",sans-serif;color:#132f37;background:#f4f6f3;margin:0}main{max-width:1024px;margin:auto;padding:clamp(13px,3.5vw,40px)}nav,header,.line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}nav{padding-bottom:15px;border-bottom:1px solid #cdd9d5}nav b,small{font-size:12px;letter-spacing:1.5px;text-transform:uppercase}a{color:#0d625d;font-weight:600}h1{font-size:clamp(26px,4vw,40px);letter-spacing:-1px;margin:15px 0 2px}h2{font-size:21px;margin:0 0 7px}p{margin:6px 0 14px}#stats{display:grid;grid-template-columns:repeat(4,1fr);background:#113740;color:#fff;padding:18px 4px;border-radius:12px;margin:14px 0}#stats div{padding:0 16px;border-right:1px solid #496167}#stats div:last-child{border:0}#stats b{font-size:30px;display:block;line-height:1.2}#stats span{color:#c4e6de}#conn{color:#116c5b;font-weight:600}section{padding:22px;background:white;border:1px solid #d4dfd9;border-radius:12px}button,select,textarea,input{font:inherit;border-radius:6px;border:1px solid #b0c4bf;padding:9px 13px}button{cursor:pointer;background:#11655c;color:white;border-color:transparent;font-weight:600}button:hover{background:#13483f}button:disabled{opacity:.55;cursor:wait}#tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 12px}#tabs button{color:#26454b;background:transparent;padding:8px 12px}#tabs button[aria-pressed=true]{background:#d4ebe4;color:#0e5247}label{display:block;font-weight:600;margin:12px 0 6px}textarea,select,input{width:100%;min-width:0;color:#132f37;background:#fff}textarea{min-height:85px}#msg{color:#185f54;min-height:22px;margin:10px 0}#caseData{border-left:4px solid #208477;padding:6px 14px;margin:10px 0;background:#f1f8f5}#caseData p{margin:4px 0;overflow-wrap:anywhere}code{font:13px Consolas,monospace;overflow-wrap:anywhere}footer{color:#506469;margin-top:16px;font-size:13px}.note{padding:12px 0;border-bottom:1px solid #dae5e2;white-space:pre-wrap;overflow-wrap:anywhere}.note b{display:block;color:#125e53}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}[hidden]{display:none!important}@media(max-width:615px){#stats{grid-template-columns:1fr 1fr;gap:12px}section{padding:14px}#tabs button{font-size:14px;padding:6px}}
+</style>
+<main><nav><b>SOC Lab &nbsp; / &nbsp; Phase 05</b><a href="/">Live API</a><a href="/docs#/PostgreSQL">Swagger ↗</a></nav>
+<header><h1>Investigation casebook</h1><span id="conn">Checking PostgreSQL…</span></header>
+<div id="stats"></div>
+<div id="tabs"><button>1 · Connection</button><button>2 · Import</button><button>3 · Save case</button><button>4 · Case history</button></div>
+<div id="msg" role="status"></div>
+<section><h2>Check the database connection</h2><p>These totals come from PostgreSQL. Wazuh keeps the live alerts. This database retains the evidence you choose to save.</p><div class="line"><code id="role"></code><button id="check">Refresh counts</button></div></section>
+<section hidden><h2>Import the latest 100 alerts</h2><p>FastAPI reads the newest Wazuh alerts and agent observations. Existing alert IDs are skipped. This is a manual import.</p><div class="line"><code>POST /api/database/sync</code><button id="sync">Import 100 alerts</button></div></section>
+<section hidden><h2>Save an investigation</h2><p>Choose a live clock change or a saved alert. You can also paste an alert ID from the live API.</p>
+<label for="choose">Evidence</label><select id="choose"></select><label for="aid">Wazuh document ID</label><input id="aid" maxlength="256">
+<div class="pair"><div><label for="owner">Assigned to</label><input id="owner" maxlength="80" placeholder="Optional"></div><div><label for="state">Status</label><select id="state"><option>open</option><option>investigating</option><option>closed</option></select></div></div>
+<label for="notes">Investigation notes</label><textarea id="notes" maxlength="4000" placeholder="What happened, what supports that explanation, and what should happen next?"></textarea>
+<div class="line"><code>POST /api/cases</code><button id="save">Save case</button></div></section>
+<section hidden><div class="line"><h2>Read saved evidence</h2><button id="reload">Reload from PostgreSQL</button></div>
+<label for="cases">Recent cases</label><select id="cases"></select><div id="caseData"></div><div id="history"></div>
+<details id="edit"><summary>Append a note or change status</summary>
+<label for="assignee">Assigned to</label><input id="assignee" maxlength="80"><label for="next">Status</label><select id="next"><option>open</option><option>investigating</option><option>closed</option></select>
+<label for="memo">New note</label><textarea id="memo" maxlength="4000"></textarea><button id="add">Append note</button></details>
+</section>
+<footer>Local lab · Times in UTC · <a href="/api/database">Table counts</a> · <a href="/api/database/alerts">Saved alerts</a> · <a href="/api/cases">Case JSON</a></footer></main>
+<script>
+const $=id=>document.getElementById(id),tabs=[...document.querySelectorAll('#tabs button')];
+function make(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
+async function api(path,body){const r=await fetch('/api/'+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});const data=await r.json();if(!r.ok)throw Error(typeof data.detail==='string'?data.detail:'Check the required fields.');return data}
+async function guard(fn){document.querySelectorAll('button').forEach(b=>b.disabled=true);$('msg').textContent='Working…';try{$('msg').textContent=await fn()||''}catch(e){$('msg').textContent=e.message}finally{document.querySelectorAll('button').forEach(b=>b.disabled=false)}}
+async function counts(){const v=await api('database');$('conn').textContent='● PostgreSQL '+v.version+' connected';$('role').textContent=v.database+' / '+v.role;$('stats').replaceChildren(...['agents','alerts','incidents','investigations'].map(k=>{const d=document.createElement('div');d.append(make('b',v[k]),make('span',k==='investigations'?'Investigation notes':k[0].toUpperCase()+k.slice(1)));return d}));return 'Read four tables from '+v.database+'.'}
+function change(i){tabs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));document.querySelectorAll('section').forEach((s,j)=>s.hidden=i!==j)}
+async function evidence(){
+const saved=await api('database/alerts');let clocks=[];let warning='';
+try{clocks=await api('alerts?agent_id=001&event_id=4616')}catch{warning='Live source unavailable. Showing stored alerts only.'}
+const items=new Map([...clocks,...saved].map(x=>[x.id,x]));$('choose').replaceChildren(...[...items.values()].map(a=>new Option((a.record_id||a.id)+' · '+a.description.slice(0,62)+' · '+a.timestamp,a.id)));$('aid').value=$('choose').value;return warning}
+async function display(){const id=$('cases').value;$('edit').hidden=!id;$('history').replaceChildren();$('caseData').replaceChildren();if(!id)return 'No cases have been saved.';
+const c=await api('cases/'+id);$('caseData').append(make('b',c.description),make('p',c.hostname+' · '+c.event_time),make('p','Rule '+c.rule_id+' · Event '+(c.event_id||'—')+' · Record '+(c.record_id||'—')),make('code','Alert '+c.alert_id));
+$('assignee').value=c.assigned_to||'';$('next').value=c.status;
+for(const n of c.history){const d=make('div','');d.className='note';d.append(make('b',n.status+' · '+(n.assigned_to||'Unassigned')+' · '+n.created_at),document.createTextNode(n.notes));$('history').append(d)}
+return 'Case #'+id+' loaded from PostgreSQL.'}
+async function historyList(id){const cases=await api('cases');$('cases').replaceChildren(...cases.map(c=>new Option('#'+c.id+' · '+c.status+' · '+c.description,c.id)));if(id)$('cases').value=id;return display()}
+tabs.forEach((b,i)=>b.onclick=()=>guard(async()=>{change(i);if(i===0)return counts();if(i===2)return evidence();if(i===3)return historyList()}));
+$('check').onclick=()=>guard(counts);$('choose').onchange=()=>$('aid').value=$('choose').value;
+$('sync').onclick=()=>guard(async()=>{const v=await api('database/sync',{limit:100});await counts();return v.inserted+' new alerts saved out of '+v.read+' checked.'});
+$('save').onclick=()=>guard(async()=>{const v=await api('cases',{alert_id:$('aid').value,status:$('state').value,assigned_to:$('owner').value||null,notes:$('notes').value});$('notes').value='';change(3);await counts();return historyList(v.id)});
+$('reload').onclick=()=>guard(async()=>{await counts();return historyList($('cases').value)});$('cases').onchange=()=>guard(display);
+$('add').onclick=()=>guard(async()=>{const id=$('cases').value;await api('cases/'+id+'/notes',{notes:$('memo').value,status:$('next').value,assigned_to:$('assignee').value||null});$('memo').value='';$('edit').open=false;await counts();return historyList(id)});
+change(location.hash==='#history'?3:0);guard(async()=>{const msg=await counts();return location.hash==='#history'?historyList():msg})
+</script></html>

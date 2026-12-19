@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOC Lab · API walkthrough</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f1;color:#122c34;font:16px/1.5 'Segoe UI',sans-serif}main{max-width:1120px;margin:auto;padding:4vw}header,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #ced7d0;padding-bottom:18px;font-size:14px}header b{letter-spacing:2px}a{color:#086561;font-weight:600}h1{font-size:clamp(30px,4vw,48px);line-height:1.1;letter-spacing:-1.5px;margin:30px 0 12px}p{margin:8px 0 20px}#source{background:#fae8b8;padding:5px 11px;border-radius:4px}article{display:grid;grid-template-columns:minmax(240px,33%) 1fr;gap:22px;margin-top:24px}button{font:inherit;cursor:pointer}aside button{width:100%;padding:12px 14px;text-align:left;border:0;background:none;border-bottom:1px solid #c8d5d1;color:inherit}aside button[aria-current=true],#go{background:#08645d;color:white;border-radius:7px}aside small{display:block;font:13px/1.6 Consolas,monospace;opacity:.85}section{min-width:0}h2{font-size:22px;margin:4px 0}#go{border:0;padding:10px 14px}pre{background:#102b32;color:#b8f7df;font:14px/1.65 Consolas,monospace;padding:18px;border-radius:10px;overflow:auto;max-height:380px;white-space:pre-wrap;overflow-wrap:anywhere}code{overflow-wrap:anywhere}#status{font-weight:600}footer{font-size:14px;color:#485e62;margin-top:16px}button:focus-visible{outline:3px solid #d88b11}@media(max-width:720px){article{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr}aside small{display:none}aside button{font-size:14px;padding:9px}}
+</style><main><header><b>SOC LAB &nbsp; / &nbsp; 04</b><span id="source">Checking source…</span><a href="/docs">Swagger API docs ↗</a></header>
+<h1>Investigate an alert with FastAPI</h1><p>Choose a step to send a real GET request to your local Python server. <a href="/database">Phase 5 · PostgreSQL cases →</a> · <a href="/dashboard/">Phase 6 · React dashboard →</a></p>
+<article><aside></aside><section><h2 id="title"></h2><p id="hint"></p><nav><code id="path"></code><button id="go">Run again</button></nav><pre id="result" aria-live="polite"></pre><nav><span id="status"></span><a id="raw">Open raw JSON ↗</a></nav></section></article>
+<footer>Live mode reads the last 24 hours each time you run a request. Snapshot mode uses four reconstructed Wazuh alerts. The five earlier failures were recorded only in Windows.</footer></main>
+<script>
+const steps=[
+['Check the source','/health','Start with source. A healthy API can serve a historical snapshot even when the VM is off.'],
+['List the alerts','/api/alerts','Read the newest result first. Its id identifies one alert. A rule_id can appear on many alerts.'],
+['Filter time changes','/api/alerts?agent_id=001&event_id=4616','Look for record 92563 among the time changes. Step 4 opens this record when available, or the newest matching alert.'],
+['Inspect one alert','/api/alerts/lab-3','Compare the Windows record ID, the Wazuh rule ID and the alert ID. They identify different things.'],
+['Find failed logons','/api/alerts?agent_id=001&event_id=4625','An empty array with HTTP 200 means no matching alerts in this window. Check coverage before drawing conclusions.'],
+['Review incidents','/api/incidents','Five failed logons within five minutes for the same agent and source IP trigger review. Missing source addresses are excluded.'],
+['List endpoints','/api/agents','Look for agent 001. A historical alert does not establish the endpoint is online.'],
+['Summarize activity','/api/statistics','Check the counts by rule and severity. Truncated means the response covers only part of the source.']];
+const el=id=>document.getElementById(id);let current=0,serial=0;
+async function run(i){current=i;let request=++serial;const [title,path,hint]=steps[i];
+document.querySelectorAll('aside button').forEach((b,j)=>b.setAttribute('aria-current',i===j));
+el('title').textContent=title;el('hint').textContent=hint;el('path').textContent='GET '+path;el('raw').href=path;el('status').textContent='';el('result').textContent='Loading…';
+try{const r=await fetch(path),v=await r.json();if(request!==serial)return;
+const source=r.headers.get('X-SOC-Source');el('source').textContent=(source||'unavailable').toUpperCase()+(r.headers.get('X-SOC-Truncated')==='true'?' · partial':'');
+el('result').textContent=JSON.stringify(v,null,2);el('status').textContent='HTTP '+r.status+(Array.isArray(v)?' · '+v.length+' results':'');
+if(i===0 && source!=='snapshot' && r.ok){
+const match=await fetch(steps[2][1]);let data=await match.json();
+if(!Array.isArray(data)||!data.length)data=await (await fetch('/api/alerts?limit=1')).json();
+selectAlert(data)}
+if(i===2 && r.ok && v.length)selectAlert(v)}
+catch{el('result').textContent='Server unavailable. Check the Python process.'}}
+function selectAlert(data){const a=Array.isArray(data)&&(data.find(x=>x.record_id==='92563')||data[0]);const b=document.querySelectorAll('aside button')[3];b.disabled=!a;if(a){steps[3][1]='/api/alerts/'+encodeURIComponent(a.id);b.querySelector('small').textContent=steps[3][1]}else b.querySelector('small').textContent='No alert available'}
+steps.forEach(([name,path],i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+name;const c=document.createElement('small');c.textContent=path;b.append(c);b.onclick=()=>run(i);document.querySelector('aside').append(b)});el('go').onclick=()=>run(current);run(0)
+</script></html>

@@ -1,0 +1,398 @@
+[
+  {
+    "id": "offline-9901",
+    "timestamp": "2026-12-19T01:59:25.878+0000",
+    "agent": {
+      "id": "LAB",
+      "name": "SIMULATED-LAB"
+    },
+    "rule": {
+      "id": "60122",
+      "level": 5,
+      "description": "Logon Failure - Unknown user or bad password",
+      "mitre": {
+        "id": [
+          "T1531"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Account Access Removal"
+        ]
+      }
+    },
+    "decoder": {
+      "name": "windows_eventchannel"
+    },
+    "data": {
+      "win": {
+        "system": {
+          "eventID": "4625",
+          "eventRecordID": "9901",
+          "channel": "Security",
+          "providerName": "Microsoft-Windows-Security-Auditing"
+        },
+        "eventdata": {
+          "targetUserName": "training-user",
+          "status": "0xc000006d",
+          "subStatus": "0xc000006a",
+          "logonType": "3",
+          "ipAddress": "192.0.2.45"
+        }
+      }
+    }
+  },
+  {
+    "id": "offline-9902",
+    "timestamp": "2026-12-19T01:59:26.535+0000",
+    "agent": {
+      "id": "LAB",
+      "name": "SIMULATED-LAB"
+    },
+    "rule": {
+      "id": "60122",
+      "level": 5,
+      "description": "Logon Failure - Unknown user or bad password",
+      "mitre": {
+        "id": [
+          "T1531"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Account Access Removal"
+        ]
+      }
+    },
+    "decoder": {
+      "name": "windows_eventchannel"
+    },
+    "data": {
+      "win": {
+        "system": {
+          "eventID": "4625",
+          "eventRecordID": "9902",
+          "channel": "Security",
+          "providerName": "Microsoft-Windows-Security-Auditing"
+        },
+        "eventdata": {
+          "targetUserName": "training-user",
+          "status": "0xc000006d",
+          "subStatus": "0xc000006a",
+          "logonType": "3",
+          "ipAddress": "192.0.2.45"
+        }
+      }
+    }
+  },
+  {
+    "id": "offline-9903",
+    "timestamp": "2026-12-19T01:59:27.191+0000",
+    "agent": {
+      "id": "LAB",
+      "name": "SIMULATED-LAB"
+    },
+    "rule": {
+      "id": "60122",
+      "level": 5,
+      "description": "Logon Failure - Unknown user or bad password",
+      "mitre": {
+        "id": [
+          "T1531"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Account Access Removal"
+        ]
+      }
+    },
+    "decoder": {
+      "name": "windows_eventchannel"
+    },
+    "data": {
+      "win": {
+        "system": {
+          "eventID": "4625",
+          "eventRecordID": "9903",
+          "channel": "Security",
+          "providerName": "Microsoft-Windows-Security-Auditing"
+        },
+        "eventdata": {
+          "targetUserName": "training-user",
+          "status": "0xc000006d",
+          "subStatus": "0xc000006a",
+          "logonType": "3",
+          "ipAddress": "192.0.2.45"
+        }
+      }
+    }
+  },
+  {
+    "id": "offline-9904",
+    "timestamp": "2026-12-19T01:59:27.847+0000",
+    "agent": {
+      "id": "LAB",
+      "name": "SIMULATED-LAB"
+    },
+    "rule": {
+      "id": "60122",
+      "level": 5,
+      "description": "Logon Failure - Unknown user or bad password",
+      "mitre": {
+        "id": [
+          "T1531"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Account Access Removal"
+        ]
+      }
+    },
+    "decoder": {
+      "name": "windows_eventchannel"
+    },
+    "data": {
+      "win": {
+        "system": {
+          "eventID": "4625",
+          "eventRecordID": "9904",
+          "channel": "Security",
+          "providerName": "Microsoft-Windows-Security-Auditing"
+        },
+        "eventdata": {
+          "targetUserName": "training-user",
+          "status": "0xc000006d",
+          "subStatus": "0xc000006a",
+          "logonType": "3",
+          "ipAddress": "192.0.2.45"
+        }
+      }
+    }
+  },
+  {
+    "id": "offline-9905",
+    "timestamp": "2026-12-19T01:59:28.501+0000",
+    "agent": {
+      "id": "LAB",
+      "name": "SIMULATED-LAB"
+    },
+    "rule": {
+      "id": "60122",
+      "level": 5,
+      "description": "Logon Failure - Unknown user or bad password",
+      "mitre": {
+        "id": [
+          "T1531"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Account Access Removal"
+        ]
+      }
+    },
+    "decoder": {
+      "name": "windows_eventchannel"
+    },
+    "data": {
+      "win": {
+        "system": {
+          "eventID": "4625",
+          "eventRecordID": "9905",
+          "channel": "Security",
+          "providerName": "Microsoft-Windows-Security-Auditing"
+        },
+        "eventdata": {
+          "targetUserName": "training-user",
+          "status": "0xc000006d",
+          "subStatus": "0xc000006a",
+          "logonType": "3",
+          "ipAddress": "192.0.2.45"
+        }
+      }
+    }
+  },
+  {
+    "id": "offline-9906",
+    "timestamp": "2026-12-19T01:59:29.155+0000",
+    "agent": {
+      "id": "LAB",
+      "name": "SIMULATED-LAB"
+    },
+    "rule": {
+      "id": "60122",
+      "level": 5,
+      "description": "Logon Failure - Unknown user or bad password",
+      "mitre": {
+        "id": [
+          "T1531"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Account Access Removal"
+        ]
+      }
+    },
+    "decoder": {
+      "name": "windows_eventchannel"
+    },
+    "data": {
+      "win": {
+        "system": {
+          "eventID": "4625",
+          "eventRecordID": "9906",
+          "channel": "Security",
+          "providerName": "Microsoft-Windows-Security-Auditing"
+        },
+        "eventdata": {
+          "targetUserName": "training-user",
+          "status": "0xc000006d",
+          "subStatus": "0xc000006a",
+          "logonType": "3",
+          "ipAddress": "192.0.2.45"
+        }
+      }
+    }
+  },
+  {
+    "id": "offline-9907",
+    "timestamp": "2026-12-19T01:59:29.806+0000",
+    "agent": {
+      "id": "LAB",
+      "name": "SIMULATED-LAB"
+    },
+    "rule": {
+      "id": "60122",
+      "level": 5,
+      "description": "Logon Failure - Unknown user or bad password",
+      "mitre": {
+        "id": [
+          "T1531"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Account Access Removal"
+        ]
+      }
+    },
+    "decoder": {
+      "name": "windows_eventchannel"
+    },
+    "data": {
+      "win": {
+        "system": {
+          "eventID": "4625",
+          "eventRecordID": "9907",
+          "channel": "Security",
+          "providerName": "Microsoft-Windows-Security-Auditing"
+        },
+        "eventdata": {
+          "targetUserName": "training-user",
+          "status": "0xc000006d",
+          "subStatus": "0xc000006a",
+          "logonType": "3",
+          "ipAddress": "192.0.2.45"
+        }
+      }
+    }
+  },
+  {
+    "id": "offline-9908",
+    "timestamp": "2026-12-19T01:59:30.457+0000",
+    "agent": {
+      "id": "LAB",
+      "name": "SIMULATED-LAB"
+    },
+    "rule": {
+      "id": "60204",
+      "level": 10,
+      "description": "Multiple Windows Logon Failures",
+      "mitre": {
+        "id": [
+          "T1110"
+        ],
+        "tactic": [
+          "Credential Access"
+        ],
+        "technique": [
+          "Brute Force"
+        ]
+      }
+    },
+    "decoder": {
+      "name": "windows_eventchannel"
+    },
+    "data": {
+      "win": {
+        "system": {
+          "eventID": "4625",
+          "eventRecordID": "9908",
+          "channel": "Security",
+          "providerName": "Microsoft-Windows-Security-Auditing"
+        },
+        "eventdata": {
+          "targetUserName": "training-user",
+          "status": "0xc000006d",
+          "subStatus": "0xc000006a",
+          "logonType": "3",
+          "ipAddress": "192.0.2.45"
+        }
+      }
+    }
+  },
+  {
+    "id": "offline-9909",
+    "timestamp": "2026-12-19T01:59:31.108+0000",
+    "agent": {
+      "id": "LAB",
+      "name": "SIMULATED-LAB"
+    },
+    "rule": {
+      "id": "60122",
+      "level": 5,
+      "description": "Logon Failure - Unknown user or bad password",
+      "mitre": {
+        "id": [
+          "T1531"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Account Access Removal"
+        ]
+      }
+    },
+    "decoder": {
+      "name": "windows_eventchannel"
+    },
+    "data": {
+      "win": {
+        "system": {
+          "eventID": "4625",
+          "eventRecordID": "9909",
+          "channel": "Security",
+          "providerName": "Microsoft-Windows-Security-Auditing"
+        },
+        "eventdata": {
+          "targetUserName": "training-user",
+          "status": "0xc000006d",
+          "subStatus": "0xc000006a",
+          "logonType": "3",
+          "ipAddress": "192.0.2.45"
+        }
+      }
+    }
+  }
+]

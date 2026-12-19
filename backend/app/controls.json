@@ -1,0 +1,74 @@
+[
+  {
+    "id": "control-1",
+    "timestamp": "2026-12-19T02:01:02.014+0000",
+    "agent": {
+      "id": "LAB",
+      "name": "SIMULATED-LAB"
+    },
+    "decoder": {
+      "name": "windows_eventchannel"
+    },
+    "data": {
+      "win": {
+        "system": {
+          "eventID": "4624",
+          "eventRecordID": "9921"
+        }
+      }
+    }
+  },
+  {
+    "id": "control-2",
+    "timestamp": "2026-12-19T02:01:02.664+0000",
+    "agent": {
+      "id": "LAB",
+      "name": "SIMULATED-LAB"
+    },
+    "decoder": {
+      "name": "windows_eventchannel"
+    },
+    "rule": {
+      "id": "60109",
+      "description": "User account enabled or created",
+      "level": 8,
+      "mitre": {
+        "id": [
+          "T1098"
+        ]
+      }
+    },
+    "data": {
+      "win": {
+        "system": {
+          "eventID": "4720",
+          "eventRecordID": "9922"
+        }
+      }
+    }
+  },
+  {
+    "id": "control-3",
+    "timestamp": "2026-12-19T02:01:09.370+0000",
+    "agent": {
+      "id": "LAB",
+      "name": "SIMULATED-LAB"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "rule": {
+      "id": "550",
+      "description": "Integrity checksum changed.",
+      "level": 7,
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ]
+      }
+    },
+    "syscheck": {
+      "event": "modified"
+    }
+  }
+]
